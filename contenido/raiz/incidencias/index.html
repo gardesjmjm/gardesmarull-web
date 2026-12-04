@@ -28,7 +28,7 @@
 <section class="band mapband">
  <div class="wrap">
   <div class="mapbox">
-   <div id="map"></div><i id="nodc"></i>
+   <div id="map"></div><i id="nodc"></i><i id="verdec"></i>
    <div class="status" id="status">Cargando manzanas…</div>
    <div class="tip" id="tip"></div>
    <div class="panel legend">
@@ -39,8 +39,8 @@
    <div class="panel ctrl" id="ctrl">
     <button class="tg" id="tg" aria-expanded="false">Ajustes ▾</button>
     <div class="body">
-     <label for="rad"><span>Alcance de cada lote</span><b id="radv">1.200 m</b></label>
-     <input type="range" id="rad" min="500" max="2500" step="100" value="1200">
+     <label for="rad"><span>Alcance de cada lote</span><b id="radv">400 m</b></label>
+     <input type="range" id="rad" min="200" max="1000" step="50" value="400">
      <label for="pow"><span>Suavizado</span><b id="powv">medio</b></label>
      <input type="range" id="pow" min="1" max="4" step="0.5" value="2">
      <label><span>Incluir doble / triple frente</span><input type="checkbox" id="fr" checked></label>
@@ -49,7 +49,7 @@
     </div>
    </div>
   </div>
-  <p class="mut nota">Pasá el mouse o tocá cualquier punto para ver la incidencia estimada ahí y los lotes de referencia más cercanos. Las manzanas grises están demasiado lejos de un lote cargado para estimar. Barrios aproximados.</p>
+  <p class="mut nota">Pasá el mouse o tocá cualquier punto para ver la incidencia estimada ahí y los lotes de referencia más cercanos. Solo se pintan las zonas marcadas en el mapa y las manzanas cercanas a un lote cargado; el resto queda en gris.</p>
  </div>
 </section>
 
