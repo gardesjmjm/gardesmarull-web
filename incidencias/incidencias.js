@@ -35,7 +35,7 @@ const Mz=L.Layer.extend({
    if(px<-60||py<-60||px>sz.x+60||py>sz.y+60)continue;
    const e=EST[i];let col=nodc,a=1;
    if(r.k===1)col=verde;
-   else if(e>0){const b=bandOf(e);col=BANDS[b][2];a=NEAR[i]<150?1:Math.max(.35,1-(NEAR[i]-150)/Math.max(1,S.rad-150)*.65);if(minBand>=0&&b<minBand){col=nodc;a=1}}
+   else if(e>0){const b=bandOf(e);col=BANDS[b][2];if(minBand>=0&&b<minBand)col=nodc}
    g.globalAlpha=a;g.fillStyle=col;path(f);g.fill();
   }
   g.globalAlpha=1;g.fillStyle=verde;
