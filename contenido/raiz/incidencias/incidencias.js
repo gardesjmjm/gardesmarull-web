@@ -9,7 +9,8 @@ const KX=111320*Math.cos(-34.6*Math.PI/180),KY=110540;
 const REF_LAT=-34.7,MY=lat=>Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))*180/Math.PI,MY0=MY(REF_LAT);
 const dist=(a,b,c,d)=>Math.hypot((a-c)*KX,(b-d)*KY);
 let LOTES=[],META={},MZ=null,EST=null,NEAR=null,minBand=-1;
-let VD=[];
+let VD=[],LIM=[];
+const enCABA=(x,y)=>LIM.some(p=>inPoly(x,y,p));
 const S={rad:400,pow:2,fr:true,sl:true,sb:true};
 
 const map=L.map('map',{zoomControl:true,zoomSnap:.5,zoomDelta:.5,wheelPxPerZoomLevel:160,wheelDebounceTime:60,zoomAnimation:false,preferCanvas:true,attributionControl:false,minZoom:11,maxZoom:18});
@@ -91,7 +92,7 @@ function verdeAt(x,y){const X=x+58.6,Y=MY(y)-MY0;for(const v of VD){if(X<v.bb[0]
 function nearestBarrio(x,y){let b=null,bd=1e9;for(const r of MZ){const d=Math.abs(r.cx/1e5-58.6-x)+Math.abs(r.cy/1e5-34.7-y);if(d<bd){bd=d;b=r.b}}return bd<.006?META.barrios[b]:null}
 const HOVER=matchMedia('(hover:hover) and (pointer:fine)').matches;
 map.on('mousemove',e=>{
- if(!MZ||!HOVER)return;const {lat,lng}=e.latlng;const r=estimateAt(lng,lat,active());
+ if(!MZ||!HOVER)return;const {lat,lng}=e.latlng;if(!enCABA(lng,lat)){tip.style.display='none';return}const r=estimateAt(lng,lat,active());
  const bn=nearestBarrio(lng,lat),vd=verdeAt(lng,lat);
  tip.innerHTML=vd?'<b>'+esc(vd)+'</b><br>Espacio verde'+(bn?' · '+esc(bn):''):(r.v?'<b>≈ USD '+fmt(Math.round(r.v/5)*5)+'/m²</b><br>':'<span class="mut">Sin datos cerca</span><br>')+(bn?esc(bn)+' · ':'')+(r.zona?'dentro de una zona marcada':'lote más cercano a '+fmt(r.near)+' m');
  const p=e.containerPoint,W=map.getSize().x;tip.style.display='block';
@@ -99,7 +100,7 @@ map.on('mousemove',e=>{
 });
 map.on('mouseout popupopen',()=>tip.style.display='none');
 map.on('click',e=>{
- if(!MZ)return;const {lat,lng}=e.latlng;const A=active();const r=estimateAt(lng,lat,A);
+ if(!MZ)return;const {lat,lng}=e.latlng;if(!enCABA(lng,lat)){map.closePopup();return}const A=active();const r=estimateAt(lng,lat,A);
  const nn=A.map(l=>[l===r.zona?0:dist(lng,lat,l.x,l.y),l]).sort((a,b)=>a[0]-b[0]).slice(0,4);
  const bn=nearestBarrio(lng,lat),vd=verdeAt(lng,lat);
  if(vd){L.popup().setLatLng(e.latlng).setContent('<div class="pop">'+(bn?'<span class="mut">'+esc(bn)+'</span>':'')+'<b class="num">'+esc(vd)+'</b>Espacio verde</div>').openOn(map);return}
@@ -145,7 +146,7 @@ const decode=q=>{const f=new Float64Array(q.length);for(let k=0;k<q.length;k+=2)
 fetch('verdes.json').then(r=>r.json()).then(v=>{VD=v.map(([n,rs])=>{const f=rs.map(decode);let bb=[1e9,1e9,-1e9,-1e9];for(const q of f)for(let k=0;k<q.length;k+=2){bb[0]=Math.min(bb[0],q[k]);bb[2]=Math.max(bb[2],q[k]);bb[1]=Math.min(bb[1],q[k+1]);bb[3]=Math.max(bb[3],q[k+1])}return {n,f,bb}});mzLayer.draw()}).catch(()=>{});
 Promise.all([getLotes(),fetch('manzanas.json').then(r=>r.json())]).then(([lj,mj])=>{
  LOTES=prepLotes(lj.lotes);META.actualizado=lj.actualizado;
- META.barrios=mj.barrios;META.labels=mj.labels;
+ META.barrios=mj.barrios;META.labels=mj.labels;LIM=mj.limite||[];
  MZ=mj.m.map(([b,cx,cy,q,k])=>({b,cx,cy,k:k||0,f:decode(q),px:cx/1e5,py:MY(cy/1e5-34.7)-MY0}));EST=new Float32Array(MZ.length);NEAR=new Float32Array(MZ.length);
  $('status').remove();legend();kpis();compute();drawLots();drawLabels();
 }).catch(()=>{$('status').textContent='No se pudieron cargar los datos.'});
