@@ -1,0 +1,94 @@
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fuentes/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(fuentes/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fuentes/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fuentes/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+
+/* VOICE: plancheta catastral de estudio, precisa y sobria.
+   IDEA: la ciudad dibujada manzana por manzana, como un plano de tasación.
+   PICTURE: las 12.400 manzanas de CABA pintadas por la incidencia estimada, con los lotes encima.
+   COLOUR and TYPE: papel de plano + escala térmica ámbar→ciruela; Barlow Condensed / Barlow.
+   LAYOUT: cifras clave arriba, mapa grande, ranking por barrio y cómo actualizar abajo. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ec,#121417);--card:light-dark(#fff,#1b1e22);--ink:light-dark(#1d1f22,#ece9e2);--mut:light-dark(#6b6a66,#9a988f);--line:light-dark(#dcd8cd,#2c3036);--nod:light-dark(#e2ded4,#262a30);--acc:#c63d3f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+.mut{color:var(--mut)}
+button,select,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+header .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+h1{font-size:clamp(32px,4.4vw,50px);text-wrap:balance}
+.sub{margin:8px 0 0;max-width:62ch;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.kpis div{background:var(--card);padding:10px 12px}
+.kpis .num{font-size:clamp(24px,3vw,32px)}
+.kpis small{display:block;color:var(--mut);font-size:13px}
+@media(max-width:820px){header .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+.mapband{padding-top:0}
+.mapbox{position:relative;height:min(78vh,820px);min-height:460px;border:1px solid var(--line);background:var(--bg);overflow:hidden}
+#map{position:absolute;inset:0;background:var(--bg)}
+.leaflet-container{font:inherit;background:var(--bg)}
+.panel{position:absolute;z-index:500;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);backdrop-filter:blur(6px);padding:12px 14px;font-size:14px}
+.legend{left:12px;bottom:12px;width:230px}
+.legend h2{font-size:18px;margin-bottom:4px}
+.lg{display:flex;flex-direction:column;gap:3px;margin-top:6px}
+.lg button{display:flex;align-items:center;gap:8px;border:0;background:none;padding:3px 4px;cursor:pointer;text-align:left;border-radius:3px;min-height:28px}
+.lg button:hover,.lg button:focus-visible{background:var(--nod);outline:none}
+.lg i{width:28px;height:14px;flex:none;border-radius:2px}
+.lg button.off{opacity:.3}
+.lg span{white-space:nowrap}
+.ctrl{right:12px;top:12px;width:250px}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:6px 0}
+.ctrl input[type=range]{width:100%;accent-color:var(--acc)}
+.ctrl input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
+.status{position:absolute;inset:0;display:grid;place-items:center;z-index:600;color:var(--mut);pointer-events:none}
+.tip{position:absolute;z-index:700;pointer-events:none;background:var(--card);border:1px solid var(--line);padding:6px 9px;font-size:13px;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.15);display:none;white-space:nowrap}
+.tip b{font-family:"Barlow Condensed";font-size:20px}
+.lot{font:600 12px Barlow;background:var(--card);color:var(--ink);border:1.5px solid #1d1f22;border-radius:9px;padding:0 5px;white-space:nowrap;text-align:center;line-height:16px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.lbl{font:600 11px Barlow;color:var(--ink);opacity:.75;white-space:nowrap;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg);pointer-events:none}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--card);color:var(--ink)}
+.leaflet-popup-content{margin:12px 40px 12px 14px;font-size:14px;line-height:1.4}
+.leaflet-container a.leaflet-popup-close-button{width:40px;height:40px;font:400 28px/38px Barlow,sans-serif;color:var(--mut);top:2px;right:2px}
+.leaflet-container a.leaflet-popup-close-button:hover{color:var(--ink)}
+.pop b.num{font-size:26px;display:block}
+.pop table{border-collapse:collapse;margin-top:6px;width:100%}
+.pop td{padding:2px 4px;border-top:1px solid var(--line)}
+.pop td:last-child{text-align:right;white-space:nowrap}
+.leaflet-control-zoom a{background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.tg{display:none}
+@media(max-width:700px){
+ .mapbox{height:72vh}
+ .legend{width:auto;right:12px;bottom:12px;padding:8px 10px}
+ .legend h2,.legend p{display:none}
+ .lg{flex-direction:row;flex-wrap:wrap;margin:0}
+ .lg i{width:16px}.lg button{font-size:12px;padding:2px}
+ .ctrl{left:auto;width:auto;max-width:calc(100% - 70px)}
+ .ctrl .body{display:none}.ctrl.open .body{display:block}
+ .tg{display:block;border:0;background:none;font-weight:600;cursor:pointer;padding:4px 0;min-height:32px}
+}
+
+
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+h2.sec{font-size:clamp(26px,3vw,34px);margin-bottom:10px}
+.rk{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.2em;gap:4px 10px;align-items:center;font-size:15px}
+.rk .bar{height:14px;border-radius:2px}
+.rk .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rk .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.how ol{padding-left:1.2em;margin:0}.how li{margin-bottom:8px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+
+.hd{padding-bottom:16px}
+#nodc{color:var(--nod);display:none}
+.lgp{margin:0;font-size:13px}
+.nota{font-size:13px;margin:8px 0 0}
+.rkband{padding-top:8px}
+.rkp{margin:0 0 12px}
+#rk{max-width:820px}
+.lot.dim{opacity:.35}

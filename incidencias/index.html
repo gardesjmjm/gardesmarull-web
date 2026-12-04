@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Incidencias CABA · Gardes Marull</title>
+<meta name="description" content="Mapa de la incidencia máxima recomendada del terreno (USD por m², incluyendo plusvalía) por zona en la Ciudad de Buenos Aires.">
+<link rel="stylesheet" href="leaflet.css">
+<link rel="stylesheet" href="incidencias.css">
+</head>
+<body>
+
+<header class="band hd">
+ <div class="wrap">
+  <div>
+   <h1>Hasta cuánto pagar el terreno, barrio por barrio</h1>
+   <p class="sub">Incidencia máxima recomendada (USD por m², incluyendo plusvalía) extendida a las manzanas vecinas para leerla como zonas de la Ciudad.</p>
+  </div>
+  <div class="kpis" id="kpis">
+   <div><span class="num" id="k1">—</span><small>lotes cargados</small></div>
+   <div><span class="num" id="k2">—</span><small>mediana USD/m²</small></div>
+   <div><span class="num" id="k3">—</span><small>rango USD/m²</small></div>
+   <div><span class="num" id="k4">—</span><small>actualizado</small></div>
+  </div>
+ </div>
+</header>
+
+<section class="band mapband">
+ <div class="wrap">
+  <div class="mapbox">
+   <div id="map"></div><i id="nodc"></i>
+   <div class="status" id="status">Cargando manzanas…</div>
+   <div class="tip" id="tip"></div>
+   <div class="panel legend">
+    <h2>USD/m² de incidencia</h2>
+    <p class="mut lgp">Tocá un rango para ver solo las zonas que lo alcanzan o superan.</p>
+    <div class="lg" id="lg"></div>
+   </div>
+   <div class="panel ctrl" id="ctrl">
+    <button class="tg" id="tg" aria-expanded="false">Ajustes ▾</button>
+    <div class="body">
+     <label for="rad"><span>Alcance de cada lote</span><b id="radv">1.200 m</b></label>
+     <input type="range" id="rad" min="500" max="2500" step="100" value="1200">
+     <label for="pow"><span>Suavizado</span><b id="powv">medio</b></label>
+     <input type="range" id="pow" min="1" max="4" step="0.5" value="2">
+     <label><span>Incluir doble / triple frente</span><input type="checkbox" id="fr" checked></label>
+     <label><span>Mostrar lotes</span><input type="checkbox" id="sl" checked></label>
+     <label><span>Nombres de barrios</span><input type="checkbox" id="sb" checked></label>
+    </div>
+   </div>
+  </div>
+  <p class="mut nota">Pasá el mouse o tocá cualquier punto para ver la incidencia estimada ahí y los lotes de referencia más cercanos. Las manzanas grises están demasiado lejos de un lote cargado para estimar. Barrios aproximados.</p>
+ </div>
+</section>
+
+<section class="band rkband">
+ <div class="wrap">
+  <div>
+   <h2 class="sec">Ranking por barrio</h2>
+   <p class="mut rkp">Mediana de la incidencia estimada en las manzanas de cada barrio con cobertura suficiente (al menos un tercio de sus manzanas con dato).</p>
+   <div class="rk" id="rk"></div>
+  </div>
+ </div>
+</section>
+
+<script src="leaflet.js"></script>
+<script src="incidencias.js"></script>
+</body>
+</html>
