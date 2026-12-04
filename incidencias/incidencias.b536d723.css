@@ -97,3 +97,17 @@ h2.sec{font-size:clamp(26px,3vw,34px);margin-bottom:10px}
 .lgx i{width:28px;height:14px;flex:none;border-radius:2px}
 .lgx .vd{background:var(--verde)}.lgx .nd{background:var(--nod);border:1px solid var(--line)}
 @media(max-width:700px){.lgx i{width:16px}.lgx{font-size:12px;padding:2px}}
+
+/* leyenda y ajustes debajo del mapa */
+.bajo{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.bajo .panel{position:static;background:none;border:0;backdrop-filter:none;padding:0;width:auto;max-width:none}
+.bajo .legend h2{font-size:17px;margin:0 0 2px}
+.bajo .lg{flex-direction:row;flex-wrap:wrap;gap:2px 8px;margin-top:6px}
+.bajo .ctrl .body{display:flex;flex-wrap:wrap;gap:4px 24px}
+.bajo .ctrl label{margin:2px 0;justify-content:flex-end;gap:8px;flex-direction:row-reverse;cursor:pointer}
+.bajo .ctrl{padding-top:4px}
+@media(max-width:700px){
+ .bajo .legend h2,.bajo .legend p{display:block}
+ .bajo .ctrl .body{display:flex}
+ .bajo .ctrl label{font-size:14px}
+}
