@@ -12,7 +12,7 @@ let LOTES=[],META={},MZ=null,EST=null,NEAR=null,minBand=-1;
 let VD=[];
 const S={rad:400,pow:2,fr:true,sl:true,sb:true};
 
-const map=L.map('map',{zoomControl:true,zoomSnap:.5,zoomAnimation:false,preferCanvas:true,attributionControl:false,minZoom:11,maxZoom:18});
+const map=L.map('map',{zoomControl:true,zoomSnap:.5,zoomDelta:.5,wheelPxPerZoomLevel:160,wheelDebounceTime:60,zoomAnimation:false,preferCanvas:true,attributionControl:false,minZoom:11,maxZoom:18});
 map.fitBounds([[-34.70,-58.53],[-34.535,-58.34]]);
 
 /* lienzo de manzanas */
