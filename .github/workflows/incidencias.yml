@@ -1,10 +1,10 @@
-# Mapa de incidencias: cada 30 minutos mira el Google My Maps y, si hay lotes nuevos o cambiados,
+# Mapa de incidencias: una vez por semana (lunes 7:07, hora de Buenos Aires) mira el Google My Maps y, si hay lotes nuevos o cambiados,
 # vuelve a publicar el sitio. No hace commits en main: los lotes se bajan al construir.
 name: Revisar mapa de incidencias
 
 on:
   schedule:
-    - cron: '7,37 * * * *'
+    - cron: '7 10 * * 1'
   workflow_dispatch:
 
 permissions:
