@@ -11,7 +11,7 @@ const dist=(a,b,c,d)=>Math.hypot((a-c)*KX,(b-d)*KY);
 let LOTES=[],META={},MZ=null,EST=null,NEAR=null,minBand=-1;
 let VD=[],LIM=[];
 const enCABA=(x,y)=>LIM.some(p=>inPoly(x,y,p));
-const S={rad:400,pow:2,fr:true,sl:true,sb:true};
+const S={rad:600,pow:2,fr:true,sl:true,sb:true};
 
 const map=L.map('map',{zoomControl:true,zoomSnap:.5,zoomDelta:.5,wheelPxPerZoomLevel:160,wheelDebounceTime:60,zoomAnimation:false,preferCanvas:true,attributionControl:false,minZoom:11,maxZoom:18});
 map.fitBounds([[-34.70,-58.53],[-34.535,-58.34]]);
@@ -131,13 +131,10 @@ function kpis(){
 }
 
 /* controles */
-const powName=p=>p<=1.5?'alto':p<=2.5?'medio':'bajo';
-$('pow').oninput=e=>{S.pow=5-+e.target.value;$('powv').textContent=powName(S.pow);compute()};
 $('fr').onchange=e=>{S.fr=e.target.checked;compute();drawLots();kpis()};
 $('sl').onchange=e=>{S.sl=e.target.checked;drawLots()};
 $('sb').onchange=e=>{S.sb=e.target.checked;drawLabels()};
 $('tg').onclick=()=>{const c=$('ctrl');c.classList.toggle('open');$('tg').setAttribute('aria-expanded',c.classList.contains('open'))};
-$('pow').value=5-S.pow;
 
 /* carga */
 const getLotes=()=>fetch('lotes.json',{cache:'no-cache'}).then(r=>r.json());
