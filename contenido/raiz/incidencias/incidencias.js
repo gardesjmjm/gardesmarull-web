@@ -134,7 +134,6 @@ function kpis(){
 $('fr').onchange=e=>{S.fr=e.target.checked;compute();drawLots();kpis()};
 $('sl').onchange=e=>{S.sl=e.target.checked;drawLots()};
 $('sb').onchange=e=>{S.sb=e.target.checked;drawLabels()};
-$('tg').onclick=()=>{const c=$('ctrl');c.classList.toggle('open');$('tg').setAttribute('aria-expanded',c.classList.contains('open'))};
 
 /* carga */
 const getLotes=()=>fetch('lotes.json',{cache:'no-cache'}).then(r=>r.json());
