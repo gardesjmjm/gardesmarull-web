@@ -2,7 +2,7 @@
 // Construye el sitio completo en publicar/ (o en vista-previa/ con --vista-previa).
 //   npm run build          → publicar/  (lo que se sube a Hostinger)
 //   npm run vista-previa   → vista-previa/ (versión liviana con enlaces relativos)
-import { readFile, readdir, rm, mkdir, copyFile, stat } from 'node:fs/promises';
+import { readFile, readdir, rm, mkdir, cp, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { leerSitio, leerProyectos, leerRedirecciones } from './lib/contenido.mjs';
@@ -226,7 +226,8 @@ async function principal() {
     if (await existe(dirRaiz)) {
       for (const archivo of await readdir(dirRaiz)) {
         if (archivo.startsWith('.')) continue;
-        await copyFile(path.join(dirRaiz, archivo), path.join(SALIDA, archivo));
+        // Las subcarpetas (por ejemplo incidencias/) se copian enteras.
+        await cp(path.join(dirRaiz, archivo), path.join(SALIDA, archivo), { recursive: true });
       }
     }
     const borrados = await procesador.limpiarCache();

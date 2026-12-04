@@ -82,6 +82,14 @@ Las líneas que empiezan con `#` son comentarios y no se publican.
 - **Borrar un proyecto:** borrá su carpeta y publicá. Si tenía una dirección conocida, agregá una línea en `redirecciones.txt` apuntando a `/proyectos/`.
 - **Activar el envío por email del formulario:** ver `formulario/LEEME.md`.
 
+## Mapa de incidencias (`/incidencias/`)
+
+Página aparte con el mapa de incidencia máxima recomendada por zona de CABA. Sus archivos están en `contenido/raiz/incidencias/`.
+
+- Los lotes salen del Google My Maps (el número al principio del nombre es la incidencia; "doble"/"triple frente" y la fecha d/m/aa se reconocen solos). Para agregar uno, se carga en el mapa de Google y listo.
+- Cada 30 minutos GitHub revisa el mapa (`.github/workflows/incidencias.yml`). Si hay lotes nuevos o cambiados, vuelve a publicar el sitio. Para forzarlo: GitHub → **Actions** → *Revisar mapa de incidencias* → **Run workflow**.
+- Cada publicación baja los lotes con `node scripts/incidencias.mjs`. Si Google no responde, usa el `lotes.json` guardado en el repositorio.
+
 ## Comandos
 
 | Comando | Qué hace |

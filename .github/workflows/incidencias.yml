@@ -1,0 +1,39 @@
+# Mapa de incidencias: cada 30 minutos mira el Google My Maps y, si hay lotes nuevos o cambiados,
+# vuelve a publicar el sitio. No hace commits en main: los lotes se bajan al construir.
+name: Revisar mapa de incidencias
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: incidencias
+  cancel-in-progress: true
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Comparar con lo publicado y publicar si cambió
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          git fetch --depth 1 origin sitio && git show FETCH_HEAD:incidencias/lotes.json > /tmp/publicado.json || echo '{"lotes":[]}' > /tmp/publicado.json
+          node scripts/incidencias.mjs --comparar /tmp/publicado.json
+          codigo=$?
+          if [ "$codigo" -eq 10 ]; then
+            gh workflow run publicar.yml --ref main
+            echo "Publicación lanzada."
+          elif [ "$codigo" -ne 0 ]; then
+            echo "No se pudo revisar el mapa (se reintenta en la próxima vuelta)."
+          fi

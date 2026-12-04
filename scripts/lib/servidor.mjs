@@ -133,7 +133,7 @@ ${reglasPaginas.join('\n')}
   <FilesMatch "\\.[0-9a-f]{8}\\.(css|js|avif|webp|jpg|png|svg|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
-  <FilesMatch "\\.(html|xml|txt|webmanifest)$">
+  <FilesMatch "\\.(html|xml|txt|webmanifest|json)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
   <FilesMatch "^(favicon\\.ico|favicon-32\\.png|apple-touch-icon\\.png|icono-192\\.png|icono-512\\.png)$">

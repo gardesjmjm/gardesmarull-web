@@ -42,6 +42,9 @@ jobs:
       - name: Instalar dependencias
         run: npm ci --ignore-scripts
 
+      - name: Traer los lotes del mapa de incidencias
+        run: node scripts/incidencias.mjs
+
       - name: Construir el sitio
         run: npm run build
 
