@@ -131,7 +131,6 @@ function kpis(){
 
 /* controles */
 const powName=p=>p<=1.5?'alto':p<=2.5?'medio':'bajo';
-$('rad').oninput=e=>{S.rad=+e.target.value;$('radv').textContent=fmt(S.rad)+' m';compute()};
 $('pow').oninput=e=>{S.pow=5-+e.target.value;$('powv').textContent=powName(S.pow);compute()};
 $('fr').onchange=e=>{S.fr=e.target.checked;compute();drawLots();kpis()};
 $('sl').onchange=e=>{S.sl=e.target.checked;drawLots()};
