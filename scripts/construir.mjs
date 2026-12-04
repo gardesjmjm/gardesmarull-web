@@ -2,7 +2,7 @@
 // Construye el sitio completo en publicar/ (o en vista-previa/ con --vista-previa).
 //   npm run build          → publicar/  (lo que se sube a Hostinger)
 //   npm run vista-previa   → vista-previa/ (versión liviana con enlaces relativos)
-import { readFile, readdir, rm, mkdir, cp, stat } from 'node:fs/promises';
+import { readFile, readdir, rm, mkdir, cp, stat, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { leerSitio, leerProyectos, leerRedirecciones } from './lib/contenido.mjs';
@@ -228,6 +228,7 @@ async function principal() {
         if (archivo.startsWith('.')) continue;
         // Las subcarpetas (por ejemplo incidencias/) se copian enteras.
         await cp(path.join(dirRaiz, archivo), path.join(SALIDA, archivo), { recursive: true });
+        if ((await stat(path.join(SALIDA, archivo))).isDirectory()) await ponerHuellas(path.join(SALIDA, archivo));
       }
     }
     const borrados = await procesador.limpiarCache();
@@ -256,3 +257,23 @@ principal().catch((error) => {
   }
   process.exit(1);
 });
+
+// Páginas sueltas en subcarpetas de contenido/raiz (por ejemplo incidencias/):
+// renombra sus .js y .css con una huella del contenido (app.1a2b3c4d.js) y actualiza el index.html,
+// así el navegador nunca mezcla una página nueva con código viejo guardado en caché.
+async function ponerHuellas(dir) {
+  const html = path.join(dir, 'index.html');
+  if (!(await existe(html))) return;
+  let texto = await readFile(html, 'utf8');
+  for (const archivo of await readdir(dir)) {
+    const m = archivo.match(/^(.+)\.(js|css)$/);
+    if (!m || /\.[0-9a-f]{8}$/.test(m[1])) continue;
+    const ref = new RegExp(`(src|href)="${archivo.replace(/\./g, '\\.')}"`, 'g');
+    if (!ref.test(texto)) continue;
+    const huella = hashCorto(await readFile(path.join(dir, archivo)));
+    const nuevo = `${m[1]}.${huella}.${m[2]}`;
+    await rename(path.join(dir, archivo), path.join(dir, nuevo));
+    texto = texto.replace(ref, `$1="${nuevo}"`);
+  }
+  await writeFile(html, texto);
+}
